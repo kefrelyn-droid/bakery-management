@@ -1,0 +1,62 @@
+:root{--cream:#fff8ee;--choc:#3b2416;--terra:#c4521d;--gold:#f2b84b;--crumb:#f6e7d0;--mute:#6f5a4b;--ok:#dff3d4;--warn:#ffe9c2;--err:#fbd9d3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--cream);color:var(--choc);font-family:'Trebuchet MS',Verdana,sans-serif;line-height:1.55}
+h1,h2,h3,.logo{font-family:Palatino,'Palatino Linotype',Georgia,serif;margin:.2em 0 .4em}
+a{color:var(--terra)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--choc);color:#fff;padding:8px 14px;z-index:20}.skip:focus{left:8px;top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{text-align:center;padding:22px 16px 0;background:var(--crumb);border-bottom:6px dotted var(--terra)}
+.logo{font-size:34px;font-weight:bold;color:var(--choc);text-decoration:none}
+.tag{margin:0;color:var(--mute);font-style:italic}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 0}
+.pills a,.pill-btn{color:var(--choc);background:transparent;text-decoration:none;padding:7px 16px;border-radius:999px;border:2px solid var(--choc);font-weight:bold;font-size:14px;font-family:inherit}
+.pills a:hover,.pill-btn:hover,.pills a[aria-current=page]{background:var(--choc);color:#fff}
+.pills a.hot{background:var(--terra);border-color:var(--terra);color:#fff}
+.pills b{background:var(--gold);color:var(--choc);padding:0 7px;border-radius:99px}
+
+/* layout */
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:28px 20px 50px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:var(--choc);color:#fff;border-radius:28px;padding:36px;margin-bottom:12px}
+.hero h1{font-size:40px;color:var(--gold)}.hero .big{font-size:120px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:16px 0}
+
+/* components */
+.btn,button{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:bold;font-size:15px;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{filter:brightness(.92)}
+button:disabled{opacity:.6;cursor:wait}
+.btn.alt,button.alt{background:var(--gold);color:var(--choc)}
+button.small{padding:6px 14px;font-size:13px}
+.pill-btn{cursor:pointer}
+.card{background:#fff;border:2px solid var(--crumb);border-radius:20px;padding:20px;box-shadow:0 5px 0 var(--crumb)}
+.card .ico{font-size:46px;width:76px;height:76px;line-height:76px;text-align:center;background:var(--crumb);border-radius:50%;margin-bottom:8px}
+.price{font-size:20px;font-weight:bold;color:var(--terra)}
+.muted{color:var(--mute);font-size:14px}
+.cat{display:inline-block;background:var(--gold);padding:4px 18px;border-radius:99px;margin-top:22px}
+.add{display:flex;gap:8px;align-items:center}
+.inline{display:inline;margin:0}
+.msg{padding:12px 16px;border-radius:12px;background:var(--warn);margin:14px 0}.msg.ok{background:var(--ok)}.msg.err{background:var(--err)}
+.badge{padding:2px 10px;border-radius:99px;background:var(--warn);font-size:13px;font-weight:bold}.badge.completed{background:var(--ok)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--choc);color:#fff;padding:12px 22px;border-radius:99px;transition:.25s;z-index:30;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.err{background:#9b2c1a}
+
+/* forms */
+input,select{padding:9px;border:2px solid var(--crumb);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--choc)}
+input[type=number]{width:72px}input[type=checkbox]{width:20px;height:20px}
+label{display:block;margin:10px 0 4px;font-weight:bold}
+.form{max-width:400px}.form input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.row h3{width:100%;margin:0}
+
+/* tables scroll sideways on phones instead of breaking the page */
+.table-wrap{overflow-x:auto;margin:12px 0;border-radius:14px}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:480px}
+th{background:var(--choc);color:#fff}th,td{text-align:left;padding:10px;vertical-align:middle}td{border-bottom:1px solid var(--crumb)}
+
+footer{background:var(--choc);color:#e9d9c4;text-align:center;padding:22px 16px;font-size:14px}
+footer a{color:var(--gold)}
+
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:24px}.hero h1{font-size:30px}.hero .big{font-size:80px}.logo{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
